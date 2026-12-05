@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة التعليم المهني العراقي</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--brand:#155eef;--line:#e4e9f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#123b75,#1674c8);color:white;padding:28px 16px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0 0 6px;font-size:26px}header p{margin:0;color:#e8f2ff}
+main{padding:22px 0 50px}.panel,.subject,.notice{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #1720330a}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-weight:bold;margin-bottom:5px}select,input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}
+h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.subject h3{margin:0 0 5px;font-size:17px}.subject p{margin:0 0 10px;color:var(--muted);font-size:14px}
+button,.filebtn{display:inline-block;border:0;background:var(--brand);color:white;padding:9px 13px;border-radius:9px;font:inherit;cursor:pointer;text-decoration:none}
+button.secondary{background:#eaf1ff;color:#174ea6}.small{font-size:13px;color:var(--muted)}
+.notice{border-right:4px solid #e0a000;background:#fffaf0}
+.hidden{display:none}.empty{color:var(--muted);padding:18px;text-align:center}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>مكتبة التعليم المهني العراقي</h1>
+<p>مكتبة لتنظيم الأقسام والمراحل والمواد والكتب الدراسية</p>
+</div></header>
+<main class="wrap">
+<div class="notice"><b>تنبيه:</b> هذه نسخة قابلة للتطوير. أسماء المواد العامة التفصيلية وملفات الكتب الرسمية يجب إضافتها بعد مطابقتها مع المنهج المعتمد لكل مرحلة. لا تعتبر هذه الصفحة فهرساً رسمياً كاملاً.</div>
+<section class="panel">
+<h2>ابحث عن مادة أو كتاب</h2>
+<div class="controls">
+<div><label for="branch">القسم</label><select id="branch"><option value="cyber">الأمن السيبراني</option><option value="industrial">الصناعي</option><option value="commercial">التجاري</option><option value="agri">الزراعي</option><option value="tourism">السياحة والفندقة</option><option value="arts">الفنون التطبيقية</option><option value="computer">الحاسوب وتقنية المعلومات</option></select></div>
+<div><label for="stage">المرحلة</label><select id="stage"><option value="1">الأولى</option><option value="2">الثانية</option><option value="3">الثالثة</option></select></div>
+<div><label for="search">بحث</label><input id="search" placeholder="اكتب اسم المادة أو الكتاب..."></div>
+</div>
+</section>
+<section class="panel">
+<h2 id="heading">مواد الأمن السيبراني - المرحلة الأولى</h2>
+<p class="small" id="subheading">اختر مادة لعرض معلومات الكتاب أو إضافة ملف PDF.</p>
+<div id="subjects" class="grid"></div>
+</section>
+<section class="panel">
+<h2>إضافة عدة كتب PDF دفعة واحدة</h2>
+<p class="small">اختَر القسم والمرحلة من الأعلى، ثم حدّد كل ملفات PDF مرة واحدة. سيُضاف كل ملف كبطاقة مستقلة، ويُستخدم اسم الملف عنواناً للكتاب. على Windows اضغط Ctrl أثناء اختيار الملفات المتعددة.</p>
+<div>
+<label for="pdf">اختيار ملفات PDF</label>
+<input id="pdf" type="file" accept="application/pdf,.pdf" multiple>
+</div>
+<p><button id="addBook">إضافة كل الملفات المحددة</button></p>
+<div id="status" class="small"></div>
+</section>
+</main>
+<footer>مكتبة تعليمية قيد التطوير — تحقق من أسماء المواد والكتب قبل النشر.</footer>
+<script>
+const common = [
+"اللغة العربية","اللغة الإنكليزية","الرياضيات","التربية الإسلامية","الحاسوب",
+"المواد العامة الأخرى (تُضاف حسب المنهج الرسمي)"
+];
+const data = {
+cyber: {
+"1": [...common, "مواد الاختصاص للمرحلة الأولى (تُدرج حسب القائمة المعتمدة)"],
+"2": [...common, "أمن الشبكات والأنظمة","أساسيات الأمن السيبراني"],
+"3": [...common, "التحقيق الجنائي الرقمي","التشفير","الذكاء الاصطناعي"]
+},
+industrial: {"1":[...common,"مواد الاختصاص الصناعي"],"2":[...common,"مواد الاختصاص الصناعي"],"3":[...common,"مواد الاختصاص الصناعي"]},
+commercial: {"1":[...common,"مواد الاختصاص التجاري"],"2":[...common,"مواد الاختصاص التجاري"],"3":[...common,"مواد الاختصاص التجاري"]},
+agri: {"1":[...common,"مواد الاختصاص الزراعي"],"2":[...common,"مواد الاختصاص الزراعي"],"3":[...common,"مواد الاختصاص الزراعي"]},
+tourism: {"1":[...common,"مواد السياحة والفندقة"],"2":[...common,"مواد السياحة والفندقة"],"3":[...common,"مواد السياحة والفندقة"]},
+arts: {"1":[...common,"مواد الفنون التطبيقية"],"2":[...common,"مواد الفنون التطبيقية"],"3":[...common,"مواد الفنون التطبيقية"]},
+computer: {"1":[...common,"مواد الحاسوب وتقنية المعلومات"],"2":[...common,"مواد الحاسوب وتقنية المعلومات"],"3":[...common,"مواد الحاسوب وتقنية المعلومات"]}
+};
+const branchNames={cyber:"الأمن السيبراني",industrial:"الصناعي",commercial:"التجاري",agri:"الزراعي",tourism:"السياحة والفندقة",arts:"الفنون التطبيقية",computer:"الحاسوب وتقنية المعلومات"};
+const stageNames={"1":"الأولى","2":"الثانية","3":"الثالثة"};
+const branch=document.getElementById('branch'),stage=document.getElementById('stage'),search=document.getElementById('search');
+const subjects=document.getElementById('subjects');
+let attached={};\nlet extraBooks={};
+function key(){return branch.value+'-'+stage.value}
+function render(){
+ const list=[...(data[branch.value][stage.value]||[]), ...(extraBooks[key()]||[])];
+ document.getElementById('heading').textContent='مواد '+branchNames[branch.value]+' - المرحلة '+stageNames[stage.value];
+ subjects.innerHTML='';
+ const q=search.value.trim().toLowerCase();
+ const shown=list.filter(x=>x.toLowerCase().includes(q));
+ if(!shown.length){subjects.innerHTML='<div class="empty">ماكو نتائج مطابقة.</div>'}
+ shown.forEach((name)=>{
+   const card=document.createElement('article');card.className='subject';
+   const h=document.createElement('h3');h.textContent=name;card.appendChild(h);
+   const p=document.createElement('p');p.textContent='كتاب هذه المادة للمرحلة '+stageNames[stage.value]+' — '+branchNames[branch.value];card.appendChild(p);
+   const saved=attached[key()+'|'+name];
+   if(saved){const a=document.createElement('a');a.className='filebtn';a.href=saved.url;a.download=saved.name;a.textContent='فتح / تحميل الكتاب';card.appendChild(a)}
+   else{const s=document.createElement('span');s.className='small';s.textContent='لم تتم إضافة ملف PDF بعد';card.appendChild(s)}
+   subjects.appendChild(card);
+ });
+}
+[branch,stage,search].forEach(x=>x.addEventListener('input',render));
+document.getElementById('addBook').addEventListener('click',()=>{
+ const files=Array.from(document.getElementById('pdf').files||[]);
+ const status=document.getElementById('status');
+ if(!files.length){status.textContent='اختَر ملف PDF واحداً أو أكثر أولاً.';return}
+ const valid=files.filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+ if(!valid.length){status.textContent='الملفات المحددة ليست ملفات PDF.';return}
+ if(!extraBooks[key()])extraBooks[key()]=[];
+ let added=0;
+ for(const file of valid){
+   const title=file.name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' ').trim()||file.name;
+   if(!extraBooks[key()].includes(title))extraBooks[key()].push(title);
+   const k=key()+'|'+title;
+   if(attached[k])URL.revokeObjectURL(attached[k].url);
+   attached[k]={url:URL.createObjectURL(file),name:file.name};
+   added++;
+ }
+ status.textContent='تمت إضافة '+added+' ملف/ملفات PDF إلى المرحلة الحالية.';
+ document.getElementById('pdf').value='';
+ render();
+});
+render();
+</script>
+</body></html>
